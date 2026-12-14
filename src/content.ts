@@ -84,8 +84,8 @@ export const CONTENT: Record<string, NoteContent> = {
     text: `
       <p>Hey, I'm <strong>Berkan</strong><span class="typed" data-text=", an undergrad studying CS @ UW."></span></p>
 
-      <p>I'm currently a SWE intern at <a href="${SIEMENS}" target="_blank" rel="noopener"><strong>Siemens Healthineers</strong></a>
-      building codebase intelligence systems and agents for DevOps workflows. I'm also an undergraduate
+      <p>I was previously a SWE intern at <a href="${SIEMENS}" target="_blank" rel="noopener"><strong>Siemens Healthineers</strong></a>
+      building codebase intelligence systems and agents for DevOps workflows. I'm currently an undergraduate
       researcher at the <a href="${BRUCHAS}" target="_blank" rel="noopener"><strong>Bruchas Lab</strong></a>
       in the UW NAPE Center, where I develop ML pipelines to study neural circuits and affective
       behavior.</p>
@@ -120,10 +120,10 @@ export const CONTENT: Record<string, NoteContent> = {
           <div class="xp-body">
             <div class="xp-head">
               <span class="xp-org">Siemens Healthineers</span>
-              <span class="xp-date">Jun 2026 &ndash; Present</span>
+              <span class="xp-date">Jun 2026 &ndash; Nov 2026</span>
             </div>
             <div class="xp-role">Software Engineer Intern</div>
-            <p class="xp-desc">Building enterprise-grade agents and codebase intelligence systems for
+            <p class="xp-desc">Built enterprise-grade agents and codebase intelligence systems for
             ultrasound machine software engineers.</p>
           </div>
         </li>
