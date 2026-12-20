@@ -173,6 +173,19 @@ h1 {
   letter-spacing: -0.025em;
 }
 
+/* Beside the photo, the name spans the paragraph under it: sized so the last
+   letter ends where the text does, and shrinking with the column on narrower
+   windows. 6.8 is the name's width in ems. */
+@media (min-width: 42.01rem) {
+  .intro h1 {
+    font-size: min(
+      4.78rem,
+      (100vw - 23rem - clamp(1.75rem, 5vw, 3.25rem)) / 6.8
+    );
+    white-space: nowrap;
+  }
+}
+
 .education {
   margin: 0.5rem 0 0;
   color: var(--muted);
