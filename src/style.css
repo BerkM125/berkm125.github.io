@@ -233,6 +233,11 @@ h1 {
   text-decoration-color: var(--accent);
 }
 
+/* The copy of the intro paragraph at the foot of the page, used on phones. */
+.about {
+  display: none;
+}
+
 /* Keeps a short name from splitting across two lines. */
 .nowrap {
   white-space: nowrap;
@@ -806,6 +811,21 @@ a:focus-visible {
   .rundown {
     max-width: 21rem;
     margin-inline: auto;
+  }
+
+  /* On phones the paragraph leaves the intro, so the photo, name and links
+     lead straight into the timeline, and reappears as the last block. */
+  .intro .rundown {
+    display: none;
+  }
+
+  .about {
+    display: block;
+    margin-top: 3rem;
+  }
+
+  .about .rundown {
+    margin-top: 0;
   }
 
   .tl-item {
