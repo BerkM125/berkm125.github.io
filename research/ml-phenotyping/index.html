@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Machine Learning for Phenotyping · Berkan Mertan</title>
+    <meta
+      name="description"
+      content="Abstract: using machine learning on pose-estimated video to distinguish mouse genotypes and treatments. Presented at the 2026 UW Undergraduate Research Symposium."
+    />
+    <!-- Empty icon for now: stops the browser requesting a default favicon. -->
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="site-nav">
+      <nav aria-label="Site">
+        <a href="/">Home</a>
+        <a href="/#timeline">Timeline</a>
+        <a href="/#research">Research</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <article class="article">
+        <a class="back" href="/">&larr; Berkan Mertan</a>
+
+        <p class="article-kicker">Research</p>
+        <h1>Machine Learning for Phenotyping</h1>
+        <p class="article-meta">
+          Bruchas Lab @ UW &middot; 2026 UW Undergraduate Research Symposium
+        </p>
+
+        <figure class="article-figure">
+          <img
+            src="/images/research-1.jpg"
+            alt="Berkan at a lectern beside a projected title slide reading 'Machine Learning Methods and Phenotyping', as a moderator introduces the talk"
+            width="1600"
+            height="897"
+          />
+          <figcaption>Presenting my project at Mary Gates Hall</figcaption>
+        </figure>
+
+        <div class="prose">
+          <p>
+            Three quarters into working at the
+            <a href="http://www.bruchaslab.org/" target="_blank" rel="noopener"><strong>Bruchas Lab</strong></a>,
+            I presented my research at the
+            <a href="https://www.washington.edu/urs/" target="_blank" rel="noopener"><strong>2026 UW Research Symposium</strong></a>.
+            You can find the abstract below!
+          </p>
+
+          <h2>Abstract</h2>
+
+          <p>
+            Linking genetic modifications to behavioral phenotypes requires time-consuming labeling
+            that can be biased by human identifiers. Moreover, targeting specific brain regions with
+            a CRISPR knockout could produce subtle behavioral changes missed by human labelers. This
+            project investigates: Can a machine learning approach distinguish mouse genotypes and
+            treatments? We hypothesize that high-dimensional kinematic features could reveal
+            phenotypic differences undetectable by standard observation.
+          </p>
+
+          <p>
+            To test this, we developed a pipeline beginning with SLEAP-based pose estimation,
+            extracting 48 kinematic features per frame, including body-part heights, inter-joint
+            distances, velocities, gait metrics, stride kinematics, and yaw calculations. We used
+            CRISPR to disturb distinct neuromodulation signals in the anterior insular cortex (aIC),
+            injecting SgVglut1 for glutamate, SgPdyn for dynorphin, and SgROSA as controls, then
+            recorded mouse behaviors under varying stress and drug conditions. Using a Random Forest
+            Classifier to segment behaviors such as walking, rearing, feeding, grooming, and
+            nose-up, we applied comparative classification models to isolate genotype-specific motor
+            patterns.
+          </p>
+
+          <p>
+            I conducted principal component analysis and t-distributed stochastic neighbor embedding
+            across 25 features to identify kinematic subsets maximizing genotype separability. I
+            implemented three classification approaches: PCA-based logistic regression with
+            per-video majority voting, a deep neural network trained on aggregate kinematic data,
+            and a weighted nearest-centroid classifier. I generated condition-by-condition PCA plots
+            and per-feature distribution analyses, revealing features that most strongly
+            differentiate genotypes and drug conditions.
+          </p>
+
+          <p>
+            Preliminary findings demonstrate visible genotype clustering in reduced feature spaces,
+            particularly during specific behaviors, validating that kinematic features contain
+            sufficient information to predict the genetic and pharmacological state of underlying
+            neural circuits.
+          </p>
+
+          <ul class="article-links">
+            <li>
+              <a
+                href="https://event.fourwaves.com/uw-2026urs/abstracts/76ebc3fb-ad5a-4ae0-a98f-6c818e83b518"
+                target="_blank"
+                rel="noopener"
+                ><strong>Official abstract</strong></a
+              >
+              on Fourwaves
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/feed/update/urn:li:activity:7462629916472147970/"
+                target="_blank"
+                rel="noopener"
+                ><strong>LinkedIn post</strong></a
+              >
+              about the presentation
+            </li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <script type="module" src="/src/polygons.js"></script>
+  </body>
+</html>

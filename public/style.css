@@ -1,0 +1,829 @@
+:root {
+  --paper: #fbfaf7;
+  --ink: #1d1b22;
+  --muted: #6c6875;
+  --rule: #e4e0d8;
+  --accent: #4b2e83;
+  --accent-soft: #cfc3e6;
+
+  --name: "Onest", "Inter", system-ui, sans-serif;
+  --display: "Courier New", Courier, monospace;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  /* The page is for reading, not editing: never show a blinking text caret.
+     Selecting text and the I-beam cursor still work as normal. */
+  caret-color: transparent;
+}
+
+/* ---------- Top bar ---------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Sections stop just below the bar when jumped to. */
+.timeline,
+.research {
+  scroll-margin-top: 3rem;
+}
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-nav nav {
+  display: flex;
+  gap: 1.5rem;
+  max-width: 61rem;
+  margin: 0 auto;
+  padding: 0 3.5rem; /* lines up with the page content */
+}
+
+.site-nav a {
+  padding: 0.55rem 0;
+  color: var(--muted);
+  font-family: var(--name);
+  font-size: 0.8125rem;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.site-nav a:hover {
+  color: var(--ink);
+}
+
+/* Background shape grid, drawn behind everything (see src/polygons.js). */
+.polygons {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* behind the content without isolating it, so logo blending still works */
+  pointer-events: none;
+}
+
+.page {
+  --pad-top: clamp(1.5rem, 5vw, 3.5rem);
+  max-width: 61rem;
+  margin: 0 auto;
+  padding: var(--pad-top) 1.5rem 4rem;
+}
+
+.intro,
+.timeline,
+.research {
+  padding: 2rem;
+}
+
+/* Solid, square-cornered block: the shape grid stops at its edges. */
+.intro {
+  background: var(--paper);
+}
+
+/* ---------- Intro block ---------- */
+
+.intro {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: clamp(1.75rem, 5vw, 3.25rem);
+  align-items: start;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 0.875rem;
+  box-shadow:
+    0 0 0 1px rgb(29 27 34 / 0.08),
+    0 14px 30px -18px rgb(29 27 34 / 0.45);
+}
+
+/* ---------- Links under the portrait ---------- */
+
+.links {
+  list-style: none;
+  margin: 1.125rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.links a {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.5rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.links a:hover {
+  background: rgb(75 46 131 / 0.08);
+  color: var(--accent);
+}
+
+.links svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+}
+
+/* ---------- Name + education ---------- */
+
+h1 {
+  margin: -0.2rem 0 0;
+  font-family: var(--name);
+  font-weight: 700;
+  font-size: clamp(2.125rem, 5.5vw, 2.875rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.education {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  /* Courier New only has regular and bold; a hairline outline in the text
+     colour gives an in-between weight. */
+  -webkit-text-stroke: 0.35px currentColor;
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Rundown ---------- */
+
+.rundown {
+  margin-top: 1.375rem;
+}
+
+.rundown p {
+  margin: 0 0 1rem;
+}
+
+.rundown p:last-child {
+  margin-bottom: 0;
+}
+
+.rundown a,
+.prose a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-soft);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition:
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
+}
+
+.rundown a:hover,
+.prose a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* Keeps a short name from splitting across two lines. */
+.nowrap {
+  white-space: nowrap;
+}
+
+.rundown strong,
+.prose strong {
+  font-weight: 600;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+/* ---------- Timeline ---------- */
+
+.timeline {
+  margin-top: 1.75rem;
+}
+
+.research {
+  padding-top: 0.5rem;
+}
+
+.timeline h2,
+.research h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+}
+
+.tl {
+  --dot: 0.75rem;
+  --dot-top: 1rem;
+  --pad: 1rem; /* space inside each entry, above and below its content */
+  --gap: 1.25rem; /* space between one entry and the next */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tl-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 9.5rem 1.5rem minmax(0, 1fr);
+  grid-template-areas: "date rail body";
+  column-gap: 1rem;
+  padding-block: var(--pad);
+}
+
+.tl-item + .tl-item {
+  margin-top: var(--gap);
+}
+
+.tl-date {
+  grid-area: date;
+  padding-top: 0.65rem;
+  text-align: right;
+  color: var(--muted);
+  font-family: var(--name);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The rail: one line segment per item, with the dot sitting on top of it. */
+.tl-rail {
+  grid-area: rail;
+  position: relative;
+}
+
+.tl-rail::before {
+  content: "";
+  position: absolute;
+  /* Reach through the entry's padding, and the gap below it, so segments
+     join up between entries. */
+  top: calc(-1 * var(--pad) - var(--edge, 0px));
+  bottom: calc(-1 * var(--pad) - var(--edge, 0px) - var(--gap));
+  left: 50%;
+  border-left: 2px solid var(--rule);
+  transform: translateX(-1px);
+}
+
+.tl-item:first-child .tl-rail::before {
+  top: var(--dot-top);
+}
+
+.tl-item:last-child .tl-rail::before {
+  bottom: auto;
+  height: calc(var(--pad) + var(--edge, 0px) + var(--dot-top));
+}
+
+.tl-dot {
+  position: absolute;
+  top: var(--dot-top);
+  left: calc(50% - var(--dot) / 2);
+  width: var(--dot);
+  height: var(--dot);
+  /* Hollow outline, like the background symbols. */
+  border: 1.75px solid var(--accent);
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 4px var(--paper);
+  /* Circle <-> square: the corners sharpen while the marker spins, and the
+     same transition runs in reverse when the hover ends. */
+  transition:
+    rotate 0.45s cubic-bezier(0.23, 1, 0.32, 1),
+    border-radius 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.tl-body {
+  grid-area: body;
+  display: flex;
+  flex-direction: column-reverse;
+  /* The column is reversed, so "end" is the top: keep the logo pinned to the
+     top of the entry (level with its marker) when the entry has spare height. */
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.tl-text {
+  min-width: 0;
+}
+
+.tl-text h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.tl-text h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tl-text h3 a:hover {
+  color: var(--accent);
+}
+
+.tl-role {
+  margin: 0.05rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.tl-desc {
+  margin: 0.35rem 0 0;
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+/* Set by src/timeline.js when an entry has to shrink to the shared height. */
+.tl-desc.is-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines);
+  line-clamp: var(--lines);
+  overflow: hidden;
+}
+
+.tl-desc[hidden] {
+  display: none;
+}
+
+.tl-logo {
+  flex: none;
+  display: block;
+  object-fit: contain;
+  object-position: left center;
+  max-width: 100%;
+  /* Lets logos with a white background sit on the paper colour. */
+  mix-blend-mode: multiply;
+}
+
+.tl-logo-wide {
+  width: 16rem;
+  height: 2.75rem;
+}
+
+/* Full-bleed square artwork (a picture, not a mark): shown as a rounded tile. */
+.tl-logo-tile {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 0.75rem;
+  mix-blend-mode: normal;
+  /* Hairline so the white sky doesn't dissolve into the page. */
+  box-shadow: 0 0 0 1px rgb(29 27 34 / 0.12);
+}
+
+/* Stacked emblem-over-wordmark logos need more height to match the wide ones. */
+.tl-logo-tall {
+  width: 16rem;
+  height: 5.5rem;
+}
+
+/* Upcoming entries: dashed lead-in and a highlighted label. */
+.tl-item.is-upcoming .tl-rail::before {
+  border-left-style: dashed;
+}
+
+.tl-item.is-upcoming .tl-date {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- Research ---------- */
+
+.research h2 {
+  margin-bottom: 1.25rem;
+}
+
+/* The whole card is one link to the project's own page. */
+.research-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  max-width: 49.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.research-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 60% 35%;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 1px rgb(29 27 34 / 0.1);
+}
+
+.research-text h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.research-meta {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.research-more {
+  display: inline-block;
+  margin-top: 0.6rem;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* ---------- Research article page ---------- */
+
+.article {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2rem;
+  background: var(--paper); /* solid: the shape grid stays in the margins */
+}
+
+.back {
+  display: inline-block;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--accent);
+}
+
+.article-kicker {
+  margin: 2rem 0 0.4rem;
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 0.95rem;
+}
+
+.article h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+  text-align: left;
+}
+
+.article-meta {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.article-figure {
+  margin: 1.75rem 0 0;
+}
+
+.article-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  box-shadow: 0 0 0 1px rgb(29 27 34 / 0.1);
+}
+
+.article-figure figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.prose {
+  margin-top: 1.75rem;
+}
+
+.prose p {
+  margin: 0 0 1.1rem;
+}
+
+.prose h2 {
+  margin: 2rem 0 0.75rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+}
+
+.article-links {
+  margin: 2rem 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.article-links li + li {
+  margin-top: 0.4rem;
+}
+
+/* ---------- Timeline hover boxes (cursor devices only) ---------- */
+
+/* Registered so the shadow offset can be animated. */
+@property --sh {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 42.01rem) {
+  .tl {
+    --edge: 1.5px; /* box border width */
+    margin-left: -1.25rem;
+  }
+
+  /* Invisible at rest: a transparent border and no shadow. */
+  .tl-item {
+    --sh: 0px;
+    max-width: 49.5rem;
+    padding-inline: 1.25rem;
+    border: var(--edge) solid transparent;
+    transition:
+      translate 0.18s cubic-bezier(0.23, 1, 0.32, 1),
+      --sh 0.18s cubic-bezier(0.23, 1, 0.32, 1),
+      border-color 0.12s,
+      background-color 0.12s;
+  }
+
+  /* Every box takes the height of the reference entry (see src/timeline.js). */
+  .tl.is-uniform .tl-item {
+    height: var(--tl-h);
+  }
+
+  /* Exempt entry: at least the shared height, taller if its text needs it. */
+  .tl.is-uniform .tl-item[data-tl-grow] {
+    height: auto;
+    min-height: var(--tl-h);
+  }
+
+  .tl.is-uniform .tl-body {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Solid shadow: an L-shaped strip along the bottom and right edges that
+     slides out from under the box as --sh grows. */
+  .tl-item::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: calc(var(--sh) - var(--edge)) calc(-1 * var(--sh) - var(--edge))
+      calc(-1 * var(--sh) - var(--edge)) calc(var(--sh) - var(--edge));
+    background: var(--ink);
+    clip-path: polygon(
+      calc(100% - var(--sh)) 0,
+      100% 0,
+      100% 100%,
+      0 100%,
+      0 calc(100% - var(--sh)),
+      calc(100% - var(--sh)) calc(100% - var(--sh))
+    );
+  }
+
+  /* The grey role title and description turn black with the box. */
+  .tl-role,
+  .tl-desc {
+    transition: color 0.15s ease;
+  }
+
+  .tl-item:hover :is(.tl-role, .tl-desc),
+  .tl-item:focus-within :is(.tl-role, .tl-desc) {
+    color: var(--ink);
+  }
+
+  .tl-item:hover .tl-dot,
+  .tl-item:focus-within .tl-dot {
+    rotate: 180deg;
+    border-radius: 0;
+  }
+
+  /* Pop: lift up and to the left, draw the border, push the shadow out. */
+  .tl-item:hover,
+  .tl-item:focus-within {
+    --sh: 8px;
+    z-index: 1;
+    border-color: var(--ink);
+    background: var(--paper);
+    translate: -4px -4px;
+  }
+}
+
+/* The research card pops the same way as a timeline entry. */
+@media (hover: hover) and (pointer: fine) and (min-width: 42.01rem) {
+  .research-card {
+    --edge: 1.5px;
+    --sh: 0px;
+    margin-left: -1.25rem;
+    padding: 1.25rem;
+    border: var(--edge) solid transparent;
+    transition:
+      translate 0.18s cubic-bezier(0.23, 1, 0.32, 1),
+      --sh 0.18s cubic-bezier(0.23, 1, 0.32, 1),
+      border-color 0.12s,
+      background-color 0.12s;
+  }
+
+  .research-card::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: calc(var(--sh) - var(--edge)) calc(-1 * var(--sh) - var(--edge))
+      calc(-1 * var(--sh) - var(--edge)) calc(var(--sh) - var(--edge));
+    background: var(--ink);
+    clip-path: polygon(
+      calc(100% - var(--sh)) 0,
+      100% 0,
+      100% 100%,
+      0 100%,
+      0 calc(100% - var(--sh)),
+      calc(100% - var(--sh)) calc(100% - var(--sh))
+    );
+  }
+
+  .research-meta {
+    transition: color 0.15s ease;
+  }
+
+  .research-card:hover,
+  .research-card:focus-visible {
+    --sh: 8px;
+    z-index: 1;
+    border-color: var(--ink);
+    background: var(--paper);
+    translate: -4px -4px;
+    outline: none;
+  }
+
+  .research-card:hover .research-meta,
+  .research-card:focus-visible .research-meta {
+    color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-item,
+  .tl-dot,
+  .research-card {
+    transition: none;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 42rem) {
+  .site-nav nav {
+    padding: 0 1.5rem;
+  }
+
+  /* The solid intro block runs to the screen edges, so no sliver of the
+     shape grid shows around it. */
+  .intro {
+    margin: calc(-1 * var(--pad-top)) -1.5rem 0;
+    padding: var(--pad-top) 1.5rem 2rem;
+  }
+
+  .timeline {
+    margin-top: 0.75rem;
+    padding: 0;
+  }
+
+  .research {
+    margin-top: 2.25rem;
+    padding: 0;
+  }
+
+  .research-card {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* Solid article block running to the screen edges, like the intro. */
+  .article {
+    margin: calc(-1 * var(--pad-top)) -1.5rem 0;
+    padding: var(--pad-top) 1.5rem 2.5rem;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .intro-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .portrait {
+    width: min(15rem, 70vw);
+  }
+
+  .links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+
+  .links a {
+    margin: 0;
+    gap: 0.45rem;
+    padding: 0.45rem 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  h1 {
+    margin-top: 0;
+    text-align: center;
+  }
+
+  .tl-item {
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    grid-template-areas:
+      "rail date"
+      "rail body";
+    column-gap: 0.875rem;
+  }
+
+  .tl {
+    --dot-top: 0.3rem;
+    --pad: 1.375rem;
+    --gap: 0rem;
+  }
+
+  .tl-date {
+    text-align: left;
+    padding-top: 0;
+  }
+
+  .tl-body {
+    padding-top: 0.6rem;
+  }
+
+  .tl-logo-wide {
+    height: 2.4rem;
+  }
+
+  .tl-logo-tile {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  .tl-logo-tall {
+    height: 4.75rem;
+  }
+}
