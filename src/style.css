@@ -791,8 +791,12 @@ a:focus-visible {
     text-align: center;
   }
 
+  /* Small enough to stay on one line on any phone, so it sits centred under
+     the name instead of wrapping unevenly. */
   .education {
     text-align: center;
+    font-size: clamp(0.8rem, 4.1vw, 1.0625rem);
+    white-space: nowrap;
   }
 
   /* The paragraphs stay left-aligned, but the block they sit in is centred
