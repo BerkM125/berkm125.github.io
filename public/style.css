@@ -791,6 +791,17 @@ a:focus-visible {
     text-align: center;
   }
 
+  .education {
+    text-align: center;
+  }
+
+  /* The paragraphs stay left-aligned, but the block they sit in is centred
+     on the page rather than pinned to the left edge. */
+  .rundown {
+    max-width: 21rem;
+    margin-inline: auto;
+  }
+
   .tl-item {
     grid-template-columns: 1.25rem minmax(0, 1fr);
     grid-template-areas:
