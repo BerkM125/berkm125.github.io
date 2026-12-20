@@ -844,3 +844,26 @@ a:focus-visible {
     height: 4.75rem;
   }
 }
+
+/* ---------- Entrance ---------- */
+
+/* On load the name is pulled out of its own left edge: it slides to the
+   right into place while a clip, moving against it, keeps that edge fixed, so
+   the letters emerge from a point instead of crossing the page. Nothing stays
+   clipped or shifted afterwards. */
+@media (prefers-reduced-motion: no-preference) {
+  .intro h1 {
+    animation: pull-out 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+}
+
+@keyframes pull-out {
+  from {
+    translate: -100% 0;
+    clip-path: inset(-0.25em -0.1em -0.25em 100%);
+  }
+  to {
+    translate: 0 0;
+    clip-path: inset(-0.25em -0.1em -0.25em 0);
+  }
+}
