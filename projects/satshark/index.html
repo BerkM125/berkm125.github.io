@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Berkan Mertan – SATShark</title>
+    <meta
+      name="description"
+      content="SATShark, by Berkan Mertan and team: a multiplayer SAT prep game where friends race through questions in private lobbies. 1st place of 150+ contestants at HackPNW 2024."
+    />
+    <link rel="canonical" href="https://berkm125.github.io/projects/satshark/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Berkan Mertan" />
+    <meta property="og:title" content="Berkan Mertan – SATShark" />
+    <meta property="og:description" content="SATShark, by Berkan Mertan and team: a multiplayer SAT prep game where friends race through questions in private lobbies. 1st place of 150+ contestants at HackPNW 2024." />
+    <meta property="og:url" content="https://berkm125.github.io/projects/satshark/" />
+    <meta property="og:image" content="https://berkm125.github.io/images/og/satshark.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SATShark – multiplayer SAT prep game, by Berkan Mertan" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <!-- Structured data for search engines: what this project is and who made it. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "SATShark",
+        "description": "A multiplayer educational game for SAT preparation: players join private lobbies and race to answer a queue of SAT questions.",
+        "codeRepository": "https://github.com/jsomeara/HackPNW2024",
+        "sameAs": [
+          "https://github.com/jsomeara/HackPNW2024",
+          "https://www.youtube.com/watch?v=mAVRRUz1FxE"
+        ],
+        "programmingLanguage": [
+          "JavaScript",
+          "Vue"
+        ],
+        "dateCreated": "2024-03-03",
+        "award": "1st place of 150+ contestants, HackPNW 2024",
+        "url": "https://berkm125.github.io/projects/satshark/",
+        "image": "https://berkm125.github.io/images/projects/satshark.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Berkan Mertan",
+          "url": "https://berkm125.github.io/",
+          "sameAs": [
+            "https://www.linkedin.com/in/berkan-m/",
+            "https://github.com/BerkM125",
+            "https://devpost.com/BerkM125",
+            "https://www.bruchaslab.org/people-1",
+            "https://www.uwwatersheddynamics.com/people.html"
+          ]
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-nav">
+      <nav aria-label="Site">
+        <a href="/">Home</a>
+        <a href="/#timeline">Timeline</a>
+        <a href="/#research">Research</a>
+        <a href="/#projects">Projects</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <article class="article">
+        <a class="back" href="/">&larr; Berkan Mertan</a>
+
+        <p class="article-kicker">Project</p>
+        <h1>SATShark</h1>
+        <p class="article-meta">HackPNW 2024 &middot; 🥇 1st place of 150+ contestants</p>
+        <p class="article-meta">By Berkan Mertan, with John O'Meara, Aditya Bankoti and Ian Kim</p>
+
+        <figure class="article-figure">
+          <a
+            class="video"
+            href="https://www.youtube.com/watch?v=mAVRRUz1FxE"
+            data-video="mAVRRUz1FxE"
+            target="_blank"
+            rel="noopener"
+            aria-label="Play the SATShark demo video"
+          >
+            <img
+              src="/images/projects/satshark.jpg"
+              alt="SATShark – multiplayer SAT prep game, by Berkan Mertan and team. Demo video title card reading 'A new way to SAT Prep'."
+              width="960"
+              height="540"
+            />
+            <span class="video-play" aria-hidden="true"></span>
+          </a>
+          <figcaption>Demo video. It plays here from YouTube once you press play.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h2>Overview</h2>
+
+          <p>
+            SATShark turns SAT prep into a race. You make a private lobby, load up a queue of SAT
+            questions, invite your friends, and compete to finish all of them correctly before
+            anyone else does, with a live leaderboard showing who is ahead.
+          </p>
+
+          <p>
+            We made it at the HackPNW 2024 Spring hackathon, where the prompt was &ldquo;Make the
+            Boring Not Boring&rdquo;. All four of us were in the middle of SAT prep that week, so
+            the most boring thing we could think of was an easy pick. We borrowed the idea from
+            competitive coding sites, which make practice exciting by making it a contest.
+          </p>
+
+          <p>
+            SATShark took <strong>1st place</strong> at HackPNW 2024, out of more than 150 contestants.
+          </p>
+
+          <h2>My contributions</h2>
+
+          <p>
+            I worked on the backend, a Node server built on Express, Socket.IO and MongoDB, which
+            I shared with Aditya Bankoti.
+          </p>
+
+          <ul class="prose-list">
+            <li>
+              <strong>The server and its database.</strong> I wrote the first version of the
+              backend and its MongoDB connection, and added the question bank to the repo:
+              separate collections of SAT Math and English questions.
+            </li>
+            <li>
+              <strong>Building a room's questions.</strong> When a game starts, the server pulls a
+              set of questions from the bank by test type and difficulty and queues them for
+              everyone in the room.
+            </li>
+            <li>
+              <strong>Rooms, scoring and the leaderboard.</strong> I worked on the room-joining
+              flow and wrote the scoring: each correct answer is worth 50 points, and after every
+              join or answer the server sends back an updated leaderboard with each player's
+              share of correct answers and whether they have finished.
+            </li>
+            <li>
+              <strong>Chat and the client connection.</strong> I added in-room chat messages and
+              worked on the browser-side socket client that connects the Vue pages to the server,
+              including moving players on to their next question.
+            </li>
+          </ul>
+
+          <p>
+            John O'Meara built the Vue front end, and Aditya Bankoti wrote most of the real-time
+            socket layer that the backend and front end talk through.
+          </p>
+
+          <h2>Stack</h2>
+
+          <p>My part:</p>
+          <ul class="tags">
+            <li>Node.js</li>
+            <li>Express</li>
+            <li>Socket.IO</li>
+            <li>MongoDB</li>
+          </ul>
+
+          <p>The whole project:</p>
+          <ul class="tags">
+            <li>Vue</li>
+            <li>Tailwind</li>
+            <li>KaTeX</li>
+            <li>Vite</li>
+          </ul>
+
+          <h2>Links</h2>
+
+          <ul class="article-links article-links-plain">
+            <li>
+              <a href="https://github.com/jsomeara/HackPNW2024" target="_blank" rel="noopener"><strong>SATShark on GitHub</strong></a>
+              &middot; source code
+            </li>
+            <li>
+              <a href="https://www.youtube.com/watch?v=mAVRRUz1FxE" target="_blank" rel="noopener"><strong>SATShark demo video</strong></a>
+              &middot; on YouTube
+            </li>
+          </ul>
+
+          <p class="article-home"><a href="/">&larr; Back to Berkan Mertan's homepage</a></p>
+        </div>
+      </article>
+    </main>
+
+    <script type="module" src="/src/polygons.js"></script>
+    <script type="module" src="/src/video.js"></script>
+  </body>
+</html>

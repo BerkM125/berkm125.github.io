@@ -48,7 +48,8 @@ html {
 
 /* Sections stop just below the bar when jumped to. */
 .timeline,
-.research {
+.research,
+.projects {
   scroll-margin-top: 3rem;
 }
 
@@ -100,7 +101,8 @@ html {
 
 .intro,
 .timeline,
-.research {
+.research,
+.projects {
   padding: 2rem;
 }
 
@@ -116,6 +118,25 @@ html {
   grid-template-columns: 15rem minmax(0, 1fr);
   gap: clamp(1.75rem, 5vw, 3.25rem);
   align-items: start;
+}
+
+/* In the page's text for screen readers and crawlers, but never drawn. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* The photo's format wrapper takes no box of its own. */
+.intro-side picture {
+  display: contents;
 }
 
 .portrait {
@@ -260,12 +281,14 @@ a:focus-visible {
   margin-top: 1.75rem;
 }
 
-.research {
+.research,
+.projects {
   padding-top: 0.5rem;
 }
 
 .timeline h2,
-.research h2 {
+.research h2,
+.projects h2 {
   margin: 0 0 0.5rem;
   font-family: var(--display);
   font-weight: 400;
@@ -453,7 +476,8 @@ a:focus-visible {
 
 /* ---------- Research ---------- */
 
-.research h2 {
+.research h2,
+.projects h2 {
   margin-bottom: 1.25rem;
 }
 
@@ -499,6 +523,120 @@ a:focus-visible {
   color: var(--accent);
   font-size: 0.875rem;
   font-weight: 600;
+}
+
+/* Papers and abstracts under the card: a linked title and a line of detail. */
+.research-list {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 49.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.research-list a {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-soft);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition:
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
+}
+
+.research-list a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.research-list .research-meta {
+  margin-top: 0.25rem;
+}
+
+/* ---------- Projects ---------- */
+
+/* A grid of cards, each one a link to the project's own page. Columns fill
+   the row: three on a wide window, two as it narrows. */
+.project-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: 1.75rem 1.5rem;
+  max-width: 49.5rem;
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 1px rgb(29 27 34 / 0.1);
+}
+
+.project-text {
+  margin-top: 0.75rem;
+}
+
+.project-text h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.project-meta,
+.project-desc {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.project-desc {
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+}
+
+.project-more {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.projects-more {
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.projects-more a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.projects-more a:hover {
+  text-decoration: underline;
 }
 
 /* ---------- Research article page ---------- */
@@ -585,6 +723,121 @@ a:focus-visible {
 
 .article-links li + li {
   margin-top: 0.4rem;
+}
+
+/* ---------- Project pages ---------- */
+
+/* The link list under its own "Links" heading needs no rule above it. */
+.article-links-plain {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.article-home {
+  margin: 2.25rem 0 0;
+  font-size: 0.95rem;
+}
+
+.article-meta + .article-meta {
+  margin-top: 0.15rem;
+}
+
+.prose h3 {
+  margin: 1.6rem 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.prose-list {
+  margin: 0 0 1.1rem;
+  padding-left: 1.2rem;
+}
+
+.prose-list li + li {
+  margin-top: 0.5rem;
+}
+
+.prose code {
+  font-family: var(--display);
+  font-size: 0.92em;
+}
+
+/* Technology names, as a row of small labels. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.375rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* A gap in the write-up that still needs filling in. */
+.todo {
+  padding: 0.05rem 0.3rem;
+  border-radius: 0.25rem;
+  background: #fff1b8;
+  font-weight: 600;
+}
+
+/* Video: a still image linking to YouTube. src/video.js swaps it for the
+   player in place when pressed, so nothing loads from YouTube before then. */
+.video {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px rgb(29 27 34 / 0.1);
+}
+
+.video img,
+.video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4.25rem;
+  height: 4.25rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: rgb(29 27 34 / 0.82);
+  transition: background-color 0.15s ease;
+}
+
+.video-play::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  translate: -50% -50%;
+  border-style: solid;
+  border-width: 0.7rem 0 0.7rem 1.15rem;
+  border-color: transparent transparent transparent var(--paper);
+}
+
+.video:hover .video-play,
+.video:focus-visible .video-play {
+  background: var(--accent);
 }
 
 /* ---------- Timeline hover boxes (cursor devices only) ---------- */
@@ -678,13 +931,34 @@ a:focus-visible {
   }
 }
 
-/* The research card pops the same way as a timeline entry. */
+/* The research card and the project cards pop the same way as a timeline entry. */
 @media (hover: hover) and (pointer: fine) and (min-width: 42.01rem) {
   .research-card {
-    --edge: 1.5px;
-    --sh: 0px;
     margin-left: -1.25rem;
     padding: 1.25rem;
+  }
+
+  /* The card's own padding already separates it from the list. */
+  .research-list {
+    margin-top: 0.5rem;
+  }
+
+  /* Room inside each card for its border, pulled back out by the grid so the
+     thumbnails still line up with the rest of the page. */
+  .project-grid {
+    margin-left: -0.875rem;
+    max-width: 51.25rem;
+    gap: 0.25rem 0;
+  }
+
+  .project-card {
+    padding: 0.875rem;
+  }
+
+  .research-card,
+  .project-card {
+    --edge: 1.5px;
+    --sh: 0px;
     border: var(--edge) solid transparent;
     transition:
       translate 0.18s cubic-bezier(0.23, 1, 0.32, 1),
@@ -693,7 +967,8 @@ a:focus-visible {
       background-color 0.12s;
   }
 
-  .research-card::after {
+  .research-card::after,
+  .project-card::after {
     content: "";
     position: absolute;
     pointer-events: none;
@@ -710,12 +985,16 @@ a:focus-visible {
     );
   }
 
-  .research-meta {
+  .research-meta,
+  .project-meta,
+  .project-desc {
     transition: color 0.15s ease;
   }
 
   .research-card:hover,
-  .research-card:focus-visible {
+  .research-card:focus-visible,
+  .project-card:hover,
+  .project-card:focus-visible {
     --sh: 8px;
     z-index: 1;
     border-color: var(--ink);
@@ -725,7 +1004,9 @@ a:focus-visible {
   }
 
   .research-card:hover .research-meta,
-  .research-card:focus-visible .research-meta {
+  .research-card:focus-visible .research-meta,
+  .project-card:hover :is(.project-meta, .project-desc),
+  .project-card:focus-visible :is(.project-meta, .project-desc) {
     color: var(--ink);
   }
 }
@@ -733,7 +1014,9 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .tl-item,
   .tl-dot,
-  .research-card {
+  .research-card,
+  .project-card,
+  .video-play {
     transition: none;
   }
 }
@@ -765,6 +1048,34 @@ a:focus-visible {
   .research-card {
     grid-template-columns: 1fr;
     gap: 1rem;
+  }
+
+  .projects {
+    margin-top: 2.75rem;
+    padding: 0;
+  }
+
+  /* One project per row: a small picture beside its text. */
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    display: grid;
+    /* Narrow picture, so the longest award line still fits beside it. */
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: start;
+  }
+
+  /* A touch smaller, so the event and award each stay on one line. */
+  .project-meta {
+    font-size: 0.76rem;
+  }
+
+  .project-text {
+    margin-top: -0.15rem;
   }
 
   /* Solid article block running to the screen edges, like the intro. */

@@ -1,0 +1,27 @@
+# Berkan Mertan
+
+> Berkan Mertan is a computer science student at the University of Washington's Paul G. Allen School. He was a software engineering intern at Siemens Healthineers, building AI developer tools for defect localization used by 200+ engineers, and is an undergraduate ML researcher at the Bruchas Lab.
+
+## Pages
+
+- [Berkan Mertan](https://berkm125.github.io/): homepage with a short introduction, a timeline of work and study, research, and projects.
+- [Machine Learning for Phenotyping](https://berkm125.github.io/research/ml-phenotyping/): abstract of Berkan Mertan's Bruchas Lab research on using machine learning on pose-estimated video to distinguish mouse genotypes and treatments, presented at the 2026 UW Undergraduate Research Symposium.
+- [Nazar](https://berkm125.github.io/projects/nazar/): an offline AI agent that diagnoses system outages with no cloud and no internet; 2nd place of 40+ teams at the Dell × NVIDIA Hackathon.
+- [AltiGoz](https://berkm125.github.io/projects/altigoz/): safer walking routes for Seattle from the city's live traffic cameras; "See" track submission at NVIDIA Spark Hack Seattle.
+- [Demeter](https://berkm125.github.io/projects/demeter/): a mobile app that gives small farmers data-driven advice from satellite imagery, soil data and market prices; Top 10 Mention from a judge at Cal Hacks 12.0.
+- [SATShark](https://berkm125.github.io/projects/satshark/): a multiplayer SAT prep game where friends race through questions; 1st place of 150+ contestants at HackPNW 2024.
+- [Locked In Dubs](https://berkm125.github.io/projects/locked-in-dubs/): a focus timer that watches the webcam and nudges you when your eyes wander; AWS track submission at DubHacks 2025.
+- [Litter.ly](https://berkm125.github.io/projects/litterly/): a social platform for organising community cleanups around a shared map; built at HackPNW 2023 and submitted to the Congressional App Challenge.
+
+## Research
+
+- [Insular opioid signaling and distinct claustral ensembles in hedonic feeding](https://www.biorxiv.org/content/10.1101/2024.06.10.598168v2): Chen et al. (with Berkan Mertan), Bruchas Lab. Preprint, bioRxiv (2026).
+- [Modeling earthquake hazard cascades: The 2023 Türkiye-Syria earthquake hazards exacerbated by extreme precipitation](https://studio.m-anage.com/agu/agu24/meetingapp.cgi/Paper/1695244): Istanbulluoglu et al. (with Berkan Mertan). Abstract, AGU24 (2024).
+
+## Profiles
+
+- LinkedIn: https://www.linkedin.com/in/berkan-m/
+- GitHub: https://github.com/BerkM125
+- Devpost: https://devpost.com/BerkM125
+- Bruchas Lab people page: https://www.bruchaslab.org/people-1
+- UW Watershed Dynamics people page: https://www.uwwatersheddynamics.com/people.html

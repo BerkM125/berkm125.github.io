@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Berkan Mertan – AltiGoz</title>
+    <meta
+      name="description"
+      content="AltiGoz, by Berkan Mertan and team: live pedestrian-safety routing for Seattle, built on the city's 646 public traffic cameras and a vision-language model on an NVIDIA DGX Spark."
+    />
+    <link rel="canonical" href="https://berkm125.github.io/projects/altigoz/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Berkan Mertan" />
+    <meta property="og:title" content="Berkan Mertan – AltiGoz" />
+    <meta property="og:description" content="AltiGoz, by Berkan Mertan and team: live pedestrian-safety routing for Seattle, built on the city's 646 public traffic cameras and a vision-language model on an NVIDIA DGX Spark." />
+    <meta property="og:url" content="https://berkm125.github.io/projects/altigoz/" />
+    <meta property="og:image" content="https://berkm125.github.io/images/og/altigoz.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AltiGoz – safer walking routes from live street cameras, by Berkan Mertan" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <!-- Structured data for search engines: what this project is and who made it. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "AltiGoz",
+        "description": "Live pedestrian-safety routing for Seattle built on the city's public traffic cameras, a vision-language model on an NVIDIA DGX Spark, and evidence-first safety assessments.",
+        "codeRepository": "https://github.com/BerkM125/AltiGoz",
+        "sameAs": [
+          "https://github.com/BerkM125/AltiGoz"
+        ],
+        "programmingLanguage": [
+          "Python",
+          "TypeScript",
+          "JavaScript"
+        ],
+        "dateCreated": "2026-08-16",
+        "image": "https://berkm125.github.io/images/projects/altigoz.jpg",
+        "url": "https://berkm125.github.io/projects/altigoz/",
+        "author": {
+          "@type": "Person",
+          "name": "Berkan Mertan",
+          "url": "https://berkm125.github.io/",
+          "sameAs": [
+            "https://www.linkedin.com/in/berkan-m/",
+            "https://github.com/BerkM125",
+            "https://devpost.com/BerkM125",
+            "https://www.bruchaslab.org/people-1",
+            "https://www.uwwatersheddynamics.com/people.html"
+          ]
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-nav">
+      <nav aria-label="Site">
+        <a href="/">Home</a>
+        <a href="/#timeline">Timeline</a>
+        <a href="/#research">Research</a>
+        <a href="/#projects">Projects</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <article class="article">
+        <a class="back" href="/">&larr; Berkan Mertan</a>
+
+        <p class="article-kicker">Project</p>
+        <h1>AltiGoz</h1>
+        <p class="article-meta">NVIDIA Spark Hack Seattle &middot; &ldquo;See&rdquo; Track Submission</p>
+        <p class="article-meta">By Berkan Mertan, with Ioli Shrivastava, Aditya Bankoti and Dhruv Arora</p>
+
+        <figure class="article-figure">
+          <img
+            src="/images/projects/altigoz.jpg"
+            alt="AltiGoz – safer walking routes from live street cameras, by Berkan Mertan and team. A walking route across a 3D map of downtown Seattle with the traffic cameras along it marked, beside two of those cameras' views: a snowy intersection and a rainy highway."
+            width="960"
+            height="540"
+          />
+          <figcaption>A route through downtown Seattle with the cameras along it, and two of the camera views the app opens for that route.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h2>Overview</h2>
+
+          <p>
+            AltiGoz routes people along safer streets. It watches Seattle's 646 public traffic
+            cameras with a vision-language model running on an NVIDIA DGX Spark, and uses what the
+            cameras see, together with city data, to offer a walking route that is safer than the
+            shortest one and to say why. The name comes from the Turkish <em>g&ouml;z alt&#305;</em>,
+            &ldquo;under the eye&rdquo;.
+          </p>
+
+          <p>
+            The rule we held ourselves to was never to show an unexplained safety score. Every
+            claim on screen is a checkable number with its source attached: collision records,
+            lighting and sidewalk data, camera coverage, and what the cameras show right now. The
+            model reports what it sees (people, obstructions, lighting) and never issues a verdict
+            about danger.
+          </p>
+
+          <p>
+            We built it over the weekend of August 14&ndash;16, 2026 at NVIDIA Spark Hack: Seattle,
+            as a submission to the <em>See</em> track.
+          </p>
+
+          <h2>My contributions</h2>
+
+          <p>
+            I set up the repository and wrote the top-level spec the team worked from (module
+            ownership, the data contracts between modules, and the deadlines for the last night),
+            and I owned two modules: media ingest and pathfinding.
+          </p>
+
+          <h3>Media ingest: everything about the cameras, in one service</h3>
+
+          <p>
+            A FastAPI service running on the Spark that the rest of the system asks about
+            cameras, instead of each module scraping the city on its own.
+          </p>
+
+          <ul class="prose-list">
+            <li>
+              <strong>A graph of the cameras.</strong> All 646 active cameras with their city
+              metadata, linked by street and by proximity and indexed on a spatial grid, so
+              &ldquo;which cameras see this corner?&rdquo; or &ldquo;which cameras are along this
+              street, in order?&rdquo; is answered from memory with no network call.
+            </li>
+            <li>
+              <strong>Where each camera points.</strong> A camera is only useful if you know its
+              direction. Bearings are resolved in layers: a manual confirmation wins, then
+              automatic estimates from satellite imagery, the camera's name and the position of the
+              sun.
+            </li>
+            <li>
+              <strong>Frames and live video, without getting the team banned.</strong> This is the
+              only module allowed to fetch from the city's servers, with the limits written into
+              the code: one snapshot per camera per minute, one video segment every six seconds, at
+              most four requests at once, and a cached frame when the limit says no.
+            </li>
+            <li>
+              <strong>A cheap signal for where to look.</strong> Each camera carries a simple
+              motion flag computed from frames already fetched. It decides which cameras the
+              expensive model reads first, and is labelled as pixel change only, never as a claim
+              about people or safety.
+            </li>
+            <li>
+              <strong>Detection without the big model.</strong> A small YOLOv4-tiny network, run
+              locally through OpenCV, finds cars and people and places them roughly on the map
+              using the camera's bearing.
+            </li>
+            <li>
+              <strong>The surroundings.</strong> About 4,200 businesses from OpenStreetMap with
+              their opening hours evaluated in Seattle time (somewhere open to step into), plus
+              sidewalk, lighting, alley and crossing facts for each street.
+            </li>
+          </ul>
+
+          <h3>Pathfinding: the one router that shipped</h3>
+
+          <ul class="prose-list">
+            <li>
+              <strong>Three routers into one.</strong> By the last night the repo had three
+              different routers. I consolidated them into a single deterministic A* search over the
+              walking graph, served from one endpoint and answering in about 50&nbsp;ms.
+            </li>
+            <li>
+              <strong>No language model in the routing loop.</strong> A model choosing routes would
+              be slow, different every time and impossible to verify. The search stays
+              deterministic and the differentiator is the weights.
+            </li>
+            <li>
+              <strong>A cost model you can read.</strong> Each street segment costs
+              <code>length &times; (1 + 3.0 &times; min(risk, 1.2))</code>, where risk is a weighted
+              sum of pedestrian and cyclist collision density (9,708 city collision records),
+              gaps in camera coverage, lighting, sidewalks, road class and crossings, plus two live
+              parts: how many people the cameras currently see, and any flags from the vision
+              model. Every response carries the formula and each segment's parts.
+            </li>
+            <li>
+              <strong>Routes that update while you walk.</strong> A live session, which I wrote
+              with Dhruv Arora, feeds fresh camera evidence back into the search every few seconds
+              and replaces the route when a better one appears. A challenger has to beat the
+              current route by a margin twice in a row, which stopped the route flipping back and
+              forth.
+            </li>
+            <li>
+              <strong>One-line explanations.</strong> A small local model phrases each segment's
+              evidence in a sentence. It only rewords the evidence it is given and is labelled as
+              such.
+            </li>
+          </ul>
+
+          <p>
+            I also built the developer console we used to prove each feature before it moved to the
+            demo app, and connected the walking app to the consolidated router. My teammates built
+            the map front end, the vision-language model module, the public-sentiment scraping and
+            the walking app itself.
+          </p>
+
+          <h2>Stack</h2>
+
+          <p>My part:</p>
+          <ul class="tags">
+            <li>Python</li>
+            <li>FastAPI</li>
+            <li>OpenCV (YOLOv4-tiny)</li>
+            <li>A* search</li>
+            <li>Ollama</li>
+            <li>MapLibre GL</li>
+            <li>hls.js</li>
+          </ul>
+
+          <p>The whole project:</p>
+          <ul class="tags">
+            <li>NVIDIA DGX Spark (GB10)</li>
+            <li>Vision-language model</li>
+            <li>React</li>
+            <li>TypeScript</li>
+            <li>Seattle open data</li>
+            <li>OpenStreetMap</li>
+          </ul>
+
+          <h2>Links</h2>
+
+          <ul class="article-links article-links-plain">
+            <li>
+              <a href="https://github.com/BerkM125/AltiGoz" target="_blank" rel="noopener"><strong>AltiGoz on GitHub</strong></a>
+              &middot; source code and specs
+            </li>
+          </ul>
+
+          <p class="article-home"><a href="/">&larr; Back to Berkan Mertan's homepage</a></p>
+        </div>
+      </article>
+    </main>
+
+    <script type="module" src="/src/polygons.js"></script>
+  </body>
+</html>

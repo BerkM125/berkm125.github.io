@@ -8,9 +8,72 @@
       // Old links to the previous site's research note now go to its own page.
       if (location.hash === "#ml-phenotyping") location.replace("/research/ml-phenotyping/");
     </script>
-    <meta name="description" content="Berkan Mertan — computer science undergrad at the University of Washington." />
-    <!-- Empty icon for now: stops the browser requesting a default favicon. -->
-    <link rel="icon" href="data:," />
+    <meta name="description" content="Berkan Mertan, computer science student at the University of Washington. Software engineering intern at Siemens Healthineers (AI developer tools), ML researcher at the Bruchas Lab, hackathon winner." />
+    <link rel="canonical" href="https://berkm125.github.io/" />
+    <meta name="google-site-verification" content="QuWWKdsKkd4Q4gLGOKA7zDcmaWCBwp0_aiOG1oeZyI0" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Berkan Mertan" />
+    <meta property="og:title" content="Berkan Mertan | Computer Science, University of Washington" />
+    <meta property="og:description" content="Berkan Mertan, computer science student at the University of Washington. Software engineering intern at Siemens Healthineers (AI developer tools), ML researcher at the Bruchas Lab, hackathon winner." />
+    <meta property="og:url" content="https://berkm125.github.io/" />
+    <meta property="og:image" content="https://berkm125.github.io/images/og/home.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Berkan Mertan petting a tabby cat, beside his name and the words Computer Science, University of Washington" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Berkan Mertan",
+        "url": "https://berkm125.github.io/",
+        "image": "https://berkm125.github.io/images/headshot.jpg",
+        "jobTitle": "Computer Science Student",
+        "description": "Berkan Mertan is a computer science student at the University of Washington's Paul G. Allen School. He was a software engineering intern at Siemens Healthineers, building AI developer tools for defect localization used by 200+ engineers, and is an undergraduate ML researcher at the Bruchas Lab.",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Washington",
+          "url": "https://www.washington.edu/"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Washington",
+          "url": "https://www.washington.edu/"
+        },
+        "knowsAbout": [
+          "Machine Learning",
+          "Software Engineering",
+          "AI Developer Tools",
+          "Reinforcement Learning"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/berkan-m/",
+          "https://github.com/BerkM125",
+          "https://devpost.com/BerkM125",
+          "https://www.bruchaslab.org/people-1",
+          "https://www.uwwatersheddynamics.com/people.html"
+        ],
+        "subjectOf": [
+          {
+            "@type": "ScholarlyArticle",
+            "name": "Insular opioid signaling and distinct claustral ensembles in hedonic feeding",
+            "url": "https://www.biorxiv.org/content/10.1101/2024.06.10.598168v2",
+            "publisher": "bioRxiv",
+            "datePublished": "2026-11-04",
+            "description": "Preprint, bioRxiv (2026)"
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "name": "Modeling earthquake hazard cascades: The 2023 Türkiye-Syria earthquake hazards exacerbated by extreme precipitation",
+            "url": "https://studio.m-anage.com/agu/agu24/meetingapp.cgi/Paper/1695244",
+            "description": "Abstract, AGU24 (2024)"
+          }
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -25,19 +88,24 @@
         <a href="#top">Home</a>
         <a href="#timeline">Timeline</a>
         <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
       </nav>
     </header>
 
     <main class="page">
       <header class="intro">
         <div class="intro-side">
-          <img
-            class="portrait"
-            src="/images/headshot1.png"
-            alt="Berkan crouching on a stone street to pet a tabby cat"
-            width="724"
-            height="714"
-          />
+          <picture>
+            <source srcset="/images/headshot.webp" type="image/webp" />
+            <img
+              class="portrait"
+              src="/images/headshot.jpg"
+              alt="Berkan Mertan petting a tabby cat"
+              width="724"
+              height="714"
+              fetchpriority="high"
+            />
+          </picture>
 
           <ul class="links">
             <li>
@@ -84,6 +152,11 @@
 
           <p class="education">B.S. Computer Science @ UW Seattle</p>
 
+          <!-- A plain summary for search engines and screen readers; not drawn on the page. -->
+          <p class="visually-hidden">
+            Berkan Mertan is a computer science student at the University of Washington's Paul G. Allen School. He was a software engineering intern at Siemens Healthineers, building AI developer tools for defect localization used by 200+ engineers, and is an undergraduate ML researcher at the Bruchas Lab.
+          </p>
+
           <div class="rundown">
             <p>
               I am an undergraduate studying computer science at the
@@ -117,11 +190,11 @@
             <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
             <div class="tl-body">
               <div class="tl-text">
-                <h3><a href="http://www.bruchaslab.org/" target="_blank" rel="noopener">Bruchas Lab, UW NAPE Center</a></h3>
+                <h3><a href="https://www.bruchaslab.org/" target="_blank" rel="noopener">Bruchas Lab, UW NAPE Center</a></h3>
                 <p class="tl-role">Undergraduate Researcher</p>
                 <p class="tl-desc">Developing machine learning pipelines that identify and monitor latent behaviors in CRISPR-edited mice.</p>
               </div>
-              <img class="tl-logo tl-logo-wide" src="/images/logos/nape.png" alt="UW NAPE Center" loading="lazy" />
+              <img class="tl-logo tl-logo-wide" src="/images/logos/nape.webp" alt="UW NAPE Center" loading="lazy" />
             </div>
           </li>
           <li class="tl-item">
@@ -141,11 +214,11 @@
             <div class="tl-rail" aria-hidden="true"><span class="tl-dot"></span></div>
             <div class="tl-body">
               <div class="tl-text">
-                <h3><a href="http://www.uwwatersheddynamics.com/" target="_blank" rel="noopener">UW Watershed Dynamics Research Group</a></h3>
+                <h3><a href="https://www.uwwatersheddynamics.com/" target="_blank" rel="noopener">UW Watershed Dynamics Research Group</a></h3>
                 <p class="tl-role">Software Developer</p>
                 <p class="tl-desc">Built Landlab components that model solar radiation and evapotranspiration across topographic grids.</p>
               </div>
-              <img class="tl-logo tl-logo-tile" src="/images/logos/landlab.png" alt="Landlab" loading="lazy" />
+              <img class="tl-logo tl-logo-tile" src="/images/logos/landlab.jpg" alt="Landlab" loading="lazy" />
             </div>
           </li>
         </ol>
@@ -168,6 +241,141 @@
             <span class="research-more">Read the abstract &rarr;</span>
           </div>
         </a>
+
+        <ul class="research-list">
+          <li>
+            <a href="https://www.biorxiv.org/content/10.1101/2024.06.10.598168v2" target="_blank" rel="noopener">Insular opioid signaling and distinct claustral ensembles in hedonic feeding</a>
+            <p class="research-meta">Chen et al. (with Berkan Mertan), Bruchas Lab &middot; Preprint, bioRxiv (2026)</p>
+          </li>
+          <li>
+            <a href="https://studio.m-anage.com/agu/agu24/meetingapp.cgi/Paper/1695244" target="_blank" rel="noopener">Modeling earthquake hazard cascades: The 2023 T&uuml;rkiye-Syria earthquake hazards exacerbated by extreme precipitation</a>
+            <p class="research-meta">Istanbulluoglu et al. (with Berkan Mertan) &middot; Abstract, AGU24 (2024)</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="projects" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <ul class="project-grid">
+          <li>
+            <a class="project-card" href="/projects/nazar/">
+              <img
+                class="project-thumb"
+                src="/images/projects/nazar-console.jpg"
+                alt="Nazar – offline AI agent for diagnosing system outages, by Berkan Mertan"
+                width="960"
+                height="540"
+                loading="lazy"
+              />
+              <div class="project-text">
+                <h3>Nazar</h3>
+                <p class="project-meta">Dell &times; NVIDIA Hackathon</p>
+                <p class="project-meta">🥈 2nd place of 40+ teams</p>
+                <p class="project-desc">An offline AI that diagnoses why a system broke, with no cloud and no internet.</p>
+                <span class="project-more">Read about Nazar&nbsp;&rarr;</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="project-card" href="/projects/altigoz/">
+              <img
+                class="project-thumb"
+                src="/images/projects/altigoz.jpg"
+                alt="AltiGoz – safer walking routes from live street cameras, by Berkan Mertan"
+                width="960"
+                height="540"
+                loading="lazy"
+              />
+              <div class="project-text">
+                <h3>AltiGoz</h3>
+                <p class="project-meta">NVIDIA Spark Hack Seattle</p>
+                <p class="project-meta">&ldquo;See&rdquo; Track Submission</p>
+                <p class="project-desc">Safer walking routes for Seattle, from the city's live traffic cameras.</p>
+                <span class="project-more">Read about AltiGoz&nbsp;&rarr;</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="project-card" href="/projects/demeter/">
+              <img
+                class="project-thumb"
+                src="/images/projects/demeter.jpg"
+                alt="Demeter – farm insights from satellite, soil and market data, by Berkan Mertan"
+                width="960"
+                height="540"
+                loading="lazy"
+              />
+              <div class="project-text">
+                <h3>Demeter</h3>
+                <p class="project-meta">Cal Hacks 12.0</p>
+                <p class="project-meta">🎖️ Top 10 Mention from Judge</p>
+                <p class="project-desc">Satellite, soil and market insights for small farmers, in a chat app.</p>
+                <span class="project-more">Read about Demeter&nbsp;&rarr;</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="project-card" href="/projects/satshark/">
+              <img
+                class="project-thumb"
+                src="/images/projects/satshark.jpg"
+                alt="SATShark – multiplayer SAT prep game, by Berkan Mertan"
+                width="960"
+                height="540"
+                loading="lazy"
+              />
+              <div class="project-text">
+                <h3>SATShark</h3>
+                <p class="project-meta">HackPNW 2024</p>
+                <p class="project-meta">🥇 1st place of 150+ contestants</p>
+                <p class="project-desc">A multiplayer game that turns SAT prep into a race against your friends.</p>
+                <span class="project-more">Read about SATShark&nbsp;&rarr;</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="project-card" href="/projects/locked-in-dubs/">
+              <img
+                class="project-thumb"
+                src="/images/projects/locked-in-dubs.jpg"
+                alt="Locked In Dubs – webcam focus timer for deep work, by Berkan Mertan"
+                width="960"
+                height="540"
+                loading="lazy"
+              />
+              <div class="project-text">
+                <h3>Locked In Dubs</h3>
+                <p class="project-meta">DubHacks 2025</p>
+                <p class="project-meta">AWS Track Submission</p>
+                <p class="project-desc">A focus timer that watches the webcam and nudges you when your eyes wander.</p>
+                <span class="project-more">Read about Locked In Dubs&nbsp;&rarr;</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="project-card" href="/projects/litterly/">
+              <img
+                class="project-thumb"
+                src="/images/projects/litterly.jpg"
+                alt="Litter.ly – social network for organising community cleanups, by Berkan Mertan"
+                width="960"
+                height="540"
+                loading="lazy"
+              />
+              <div class="project-text">
+                <h3>Litter.ly</h3>
+                <p class="project-meta">HackPNW 2023</p>
+                <p class="project-meta">CAC Submission</p>
+                <p class="project-desc">A social platform for organising community cleanups around a shared map.</p>
+                <span class="project-more">Read about Litter.ly&nbsp;&rarr;</span>
+              </div>
+            </a>
+          </li>
+        </ul>
+        <p class="projects-more">
+          More on
+          <a href="https://devpost.com/BerkM125" target="_blank" rel="noopener">my Devpost profile &rarr;</a>
+        </p>
       </section>
 
       <!-- Phones only: the intro paragraph, shown down here instead of at the

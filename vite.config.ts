@@ -15,6 +15,12 @@ export default defineConfig({
       input: {
         home: page("./index.html"),
         "ml-phenotyping": page("./research/ml-phenotyping/index.html"),
+        "project-nazar": page("./projects/nazar/index.html"),
+        "project-altigoz": page("./projects/altigoz/index.html"),
+        "project-demeter": page("./projects/demeter/index.html"),
+        "project-satshark": page("./projects/satshark/index.html"),
+        "project-locked-in-dubs": page("./projects/locked-in-dubs/index.html"),
+        "project-litterly": page("./projects/litterly/index.html"),
       },
     },
   },

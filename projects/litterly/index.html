@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Berkan Mertan – Litter.ly</title>
+    <meta
+      name="description"
+      content="Litter.ly, by Berkan Mertan and Aditya Bankoti: a social platform for organising community cleanup events around a shared map of litter. Built at HackPNW 2023."
+    />
+    <link rel="canonical" href="https://berkm125.github.io/projects/litterly/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Berkan Mertan" />
+    <meta property="og:title" content="Berkan Mertan – Litter.ly" />
+    <meta property="og:description" content="Litter.ly, by Berkan Mertan and Aditya Bankoti: a social platform for organising community cleanup events around a shared map of litter. Built at HackPNW 2023." />
+    <meta property="og:url" content="https://berkm125.github.io/projects/litterly/" />
+    <meta property="og:image" content="https://berkm125.github.io/images/og/litterly.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Litter.ly – social network for organising community cleanups, by Berkan Mertan" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <!-- Structured data for search engines: what this project is and who made it. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "Litter.ly",
+        "description": "A social media platform that makes it easier to organise and promote events to clean up the community.",
+        "codeRepository": "https://github.com/Nano-AI/litter.ly",
+        "sameAs": [
+          "https://github.com/Nano-AI/litter.ly",
+          "https://devpost.com/software/litter-ly",
+          "https://www.youtube.com/watch?v=dlUDO7SRVz8"
+        ],
+        "programmingLanguage": [
+          "JavaScript"
+        ],
+        "dateCreated": "2023-06-04",
+        "url": "https://berkm125.github.io/projects/litterly/",
+        "image": "https://berkm125.github.io/images/projects/litterly.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Berkan Mertan",
+          "url": "https://berkm125.github.io/",
+          "sameAs": [
+            "https://www.linkedin.com/in/berkan-m/",
+            "https://github.com/BerkM125",
+            "https://devpost.com/BerkM125",
+            "https://www.bruchaslab.org/people-1",
+            "https://www.uwwatersheddynamics.com/people.html"
+          ]
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-nav">
+      <nav aria-label="Site">
+        <a href="/">Home</a>
+        <a href="/#timeline">Timeline</a>
+        <a href="/#research">Research</a>
+        <a href="/#projects">Projects</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <article class="article">
+        <a class="back" href="/">&larr; Berkan Mertan</a>
+
+        <p class="article-kicker">Project</p>
+        <h1>Litter.ly</h1>
+        <p class="article-meta">HackPNW 2023 &middot; Congressional App Challenge Submission</p>
+        <p class="article-meta">By Berkan Mertan, with Aditya Bankoti</p>
+
+        <figure class="article-figure">
+          <a
+            class="video"
+            href="https://www.youtube.com/watch?v=dlUDO7SRVz8"
+            data-video="dlUDO7SRVz8"
+            target="_blank"
+            rel="noopener"
+            aria-label="Play the Litter.ly demo video"
+          >
+            <img
+              src="/images/projects/litterly.jpg"
+              alt="Litter.ly – social network for organising community cleanups, by Berkan Mertan and Aditya Bankoti. Demo video title card with the Litter.ly logo."
+              width="960"
+              height="540"
+            />
+            <span class="video-play" aria-hidden="true"></span>
+          </a>
+          <figcaption>Demo video, made for the 2023 Congressional App Challenge. It plays here from YouTube once you press play.</figcaption>
+        </figure>
+
+        <div class="prose">
+          <h2>Overview</h2>
+
+          <p>
+            Litter.ly is a social platform for cleaning up your community. People post cleanup
+            events, share them and sign up for each other's, and a shared map shows where litter
+            has been reported so events can be pointed at the places that need them.
+          </p>
+
+          <p>
+            Aditya Bankoti and I built it at HackPNW 2023 over the weekend of June 3&ndash;4, 2023,
+            kept working on it through that summer and autumn, and entered it in the 2023
+            Congressional App Challenge.
+          </p>
+
+          <h2>My contributions</h2>
+
+          <p>
+            Two of us built Litter.ly. I wrote the backend and the litter map; Aditya built the
+            React front end.
+          </p>
+
+          <ul class="prose-list">
+            <li>
+              <strong>The backend.</strong> An Express server with routes to query, insert, select
+              and update records, and a small query-parsing module behind them. The data lives in
+              TaffyDB, an in-memory JavaScript database, which I persisted to a JSON file so
+              nothing was lost between restarts.
+            </li>
+            <li>
+              <strong>The litter map.</strong> A Leaflet map on OpenStreetMap tiles, served by the
+              backend. It loads reports from the database and draws them as markers, and lets you
+              click anywhere to drop a new report and submit it. Aditya later extended this page.
+            </li>
+            <li>
+              <strong>Getting the two halves talking.</strong> For the demo the API ran behind an
+              ngrok tunnel, so I handled the cross-origin setup that let the React app reach it,
+              and later made the server address configurable from the front end.
+            </li>
+          </ul>
+
+          <p>
+            Aditya built the event cards, event details, sign-up and sharing in React, and the
+            look of the site.
+          </p>
+
+          <h2>Stack</h2>
+
+          <p>My part:</p>
+          <ul class="tags">
+            <li>Node.js</li>
+            <li>Express</li>
+            <li>TaffyDB</li>
+            <li>Leaflet</li>
+            <li>OpenStreetMap</li>
+          </ul>
+
+          <p>The whole project:</p>
+          <ul class="tags">
+            <li>React</li>
+            <li>Material UI</li>
+            <li>Bootstrap</li>
+          </ul>
+
+          <h2>Links</h2>
+
+          <ul class="article-links article-links-plain">
+            <li>
+              <a href="https://github.com/Nano-AI/litter.ly" target="_blank" rel="noopener"><strong>Litter.ly on GitHub</strong></a>
+              &middot; source code
+            </li>
+            <li>
+              <a href="https://devpost.com/software/litter-ly" target="_blank" rel="noopener"><strong>Litter.ly on Devpost</strong></a>
+              &middot; the hackathon submission
+            </li>
+            <li>
+              <a href="https://www.youtube.com/watch?v=dlUDO7SRVz8" target="_blank" rel="noopener"><strong>Litter.ly demo video</strong></a>
+              &middot; on YouTube
+            </li>
+          </ul>
+
+          <p class="article-home"><a href="/">&larr; Back to Berkan Mertan's homepage</a></p>
+        </div>
+      </article>
+    </main>
+
+    <script type="module" src="/src/polygons.js"></script>
+    <script type="module" src="/src/video.js"></script>
+  </body>
+</html>
