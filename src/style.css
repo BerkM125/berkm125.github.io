@@ -840,6 +840,13 @@ a:focus-visible {
   background: var(--accent);
 }
 
+/* A logo as the preview picture: the play button sits under it, not over it. */
+.video-logo .video-play {
+  top: auto;
+  bottom: 9%;
+  translate: -50% 0;
+}
+
 /* ---------- Timeline hover boxes (cursor devices only) ---------- */
 
 /* Registered so the shadow offset can be animated. */
@@ -1024,6 +1031,17 @@ a:focus-visible {
 /* ---------- Mobile ---------- */
 
 @media (max-width: 42rem) {
+  /* The preview is short on a phone, so the button under a logo is smaller. */
+  .video-logo .video-play {
+    bottom: 7%;
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .video-logo .video-play::before {
+    border-width: 0.5rem 0 0.5rem 0.8rem;
+  }
+
   .site-nav nav {
     padding: 0 1.5rem;
   }
